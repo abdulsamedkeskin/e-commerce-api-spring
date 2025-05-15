@@ -10,6 +10,7 @@ import com.sametkeskin.ecommerceapi.dto.ProductDto;
 import com.sametkeskin.ecommerceapi.dto.ProductRequest;
 import com.sametkeskin.ecommerceapi.exception.NotFoundException;
 import com.sametkeskin.ecommerceapi.model.Product;
+import com.sametkeskin.ecommerceapi.repository.CategoryRepository;
 import com.sametkeskin.ecommerceapi.repository.ProductRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -20,6 +21,7 @@ public class ProductService {
 
     private final ModelMapper modelMapper;
     private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
 
     public List<ProductDto> getAllProducts() {
         List<Product> products = productRepository.findAll();
@@ -32,13 +34,25 @@ public class ProductService {
         return modelMapper.map(product, ProductDto.class);
     }
 
-    public ProductDto createProduct(ProductRequest productRequest) {
-        Product product = modelMapper.map(productRequest, Product.class);
+    public ProductDto createProduct(ProductRequest productRequest) throws NotFoundException {
+        if (!categoryRepository.existsByCategoryId(productRequest.getCategoryId())) {
+            throw new NotFoundException("Category not found");
+        }
+        Product product = new Product();
+        product.setProductName(productRequest.getProductName());
+        product.setProductDescription(productRequest.getProductDescription());
+        product.setProductPrice(productRequest.getProductPrice());
+        product.setProductStock(productRequest.getProductStock());
+        product.setCategory(categoryRepository.findByCategoryId(productRequest.getCategoryId()).get());
         productRepository.save(product);
         return modelMapper.map(product, ProductDto.class);
     }
 
+    // TODO
     public ProductDto updateProduct(UUID productId, ProductDto productDto) throws NotFoundException {
+        if (!productRepository.existsByProductId(productDto.getProductId())) {
+            throw new NotFoundException("Product not found");
+        }
         Product product = productRepository.findByProductId(productId)
                 .orElseThrow(() -> new NotFoundException("Product not found"));
         modelMapper.map(productDto, product);

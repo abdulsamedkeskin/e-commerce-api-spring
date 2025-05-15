@@ -47,9 +47,9 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdProduct);
     }
 
-    @PutMapping("/{productId}")
-    public ResponseEntity<ProductDto> updateProduct(@PathVariable UUID productId, @RequestBody ProductDto productDto) {
-        ProductDto updatedProduct = productService.updateProduct(productId, productDto);
+    @PutMapping("")
+    public ResponseEntity<ProductDto> updateProduc(@RequestBody ProductDto productDto) {
+        ProductDto updatedProduct = productService.updateProduct(productDto.getProductId(), productDto);
         return ResponseEntity.status(HttpStatus.OK).body(updatedProduct);
     }
 

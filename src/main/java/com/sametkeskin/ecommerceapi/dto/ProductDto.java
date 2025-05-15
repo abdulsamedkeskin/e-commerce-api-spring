@@ -18,6 +18,6 @@ public class ProductDto {
     private BigDecimal productRating;
     private BigDecimal productPrice;
     // private UUID productImageId;
-    // private UUID productCategoryId;
+    private UUID categoryId;
     // private UUID productDetailId;
 }
