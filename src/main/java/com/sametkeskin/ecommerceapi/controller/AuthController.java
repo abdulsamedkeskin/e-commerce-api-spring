@@ -1,6 +1,5 @@
 package com.sametkeskin.ecommerceapi.controller;
 
-
 import com.sametkeskin.ecommerceapi.dto.AuthResponse;
 import com.sametkeskin.ecommerceapi.model.User;
 import com.sametkeskin.ecommerceapi.service.AuthService;
@@ -25,8 +24,7 @@ public class AuthController {
                 user.getUserName(),
                 user.getUserSurname(),
                 user.getUserEmail(),
-                user.getUserPassword()
-        );
+                user.getUserPassword());
         return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
     }
 
@@ -34,8 +32,7 @@ public class AuthController {
     public ResponseEntity<AuthResponse> loginUser(@RequestBody User user) {
         AuthResponse authResponse = authService.loginUser(
                 user.getUserEmail(),
-                user.getUserPassword()
-        );
+                user.getUserPassword());
         return ResponseEntity.status(HttpStatus.OK).body(authResponse);
     }
 }

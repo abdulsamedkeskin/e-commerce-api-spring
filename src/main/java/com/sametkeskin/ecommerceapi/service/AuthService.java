@@ -36,7 +36,6 @@ public class AuthService {
         return authResponse;
     }
 
-
     public AuthResponse loginUser(String userEmail, String userPassword) {
         User user = userRepository.findByUserEmail((userEmail)).orElse(null);
         if (user == null || !passwordEncoder.matches(userPassword, user.getUserPassword())) {

@@ -1,6 +1,5 @@
 package com.sametkeskin.ecommerceapi.service;
 
-
 import com.sametkeskin.ecommerceapi.dto.UserDto;
 import com.sametkeskin.ecommerceapi.exception.NotAuthorizedException;
 import com.sametkeskin.ecommerceapi.exception.NotFoundException;
@@ -27,22 +26,15 @@ public class UserService implements org.springframework.security.core.userdetail
         return users.stream().map(user -> modelMapper.map(user, UserDto.class)).toList();
     }
 
-
     public UserDto getUserById(UUID userId) {
-        User user = userRepository.findById(userId).orElse(null);
-        if (user == null) {
-            throw new NotFoundException("User not found");
-        }
+        User user = userRepository.findById(userId).orElseThrow(() -> new NotFoundException("User not found"));
         return modelMapper.map(user, UserDto.class);
     }
 
-
     @Override
     public UserDetailsService loadUserByUsername(String userEmail) throws NotFoundException {
-        User userDetail = userRepository.findByUserEmail(userEmail).orElse(null);
-        if (userDetail == null) {
-            throw new NotFoundException("User not found.");
-        }
+        User userDetail = userRepository.findByUserEmail(userEmail)
+                .orElseThrow(() -> new NotFoundException("User not found"));
 
         return new UserDetailsService(userDetail);
     }
@@ -52,10 +44,8 @@ public class UserService implements org.springframework.security.core.userdetail
         if (!authentication.isAuthenticated()) {
             throw new NotAuthorizedException("User is not authenticated");
         }
-        User user = userRepository.findByUserEmail(authentication.getName()).orElse(null);
-        if (user == null) {
-            throw new NotFoundException("User not found");
-        }
+        User user = userRepository.findByUserEmail(authentication.getName())
+                .orElseThrow(() -> new NotFoundException("User not found"));
         return modelMapper.map(user, UserDto.class);
     }
 

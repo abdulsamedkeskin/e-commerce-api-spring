@@ -1,0 +1,55 @@
+package com.sametkeskin.ecommerceapi.service;
+
+import java.util.List;
+import java.util.UUID;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+import com.sametkeskin.ecommerceapi.dto.ProductDto;
+import com.sametkeskin.ecommerceapi.dto.ProductRequest;
+import com.sametkeskin.ecommerceapi.exception.NotFoundException;
+import com.sametkeskin.ecommerceapi.model.Product;
+import com.sametkeskin.ecommerceapi.repository.ProductRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class ProductService {
+
+    private final ModelMapper modelMapper;
+    private final ProductRepository productRepository;
+
+    public List<ProductDto> getAllProducts() {
+        List<Product> products = productRepository.findAll();
+        return products.stream().map(product -> modelMapper.map(product, ProductDto.class)).toList();
+    }
+
+    public ProductDto getProductById(UUID productId) throws NotFoundException {
+        Product product = productRepository.findByProductId(productId)
+                .orElseThrow(() -> new NotFoundException("Product not found"));
+        return modelMapper.map(product, ProductDto.class);
+    }
+
+    public ProductDto createProduct(ProductRequest productRequest) {
+        Product product = modelMapper.map(productRequest, Product.class);
+        productRepository.save(product);
+        return modelMapper.map(product, ProductDto.class);
+    }
+
+    public ProductDto updateProduct(UUID productId, ProductDto productDto) throws NotFoundException {
+        Product product = productRepository.findByProductId(productId)
+                .orElseThrow(() -> new NotFoundException("Product not found"));
+        modelMapper.map(productDto, product);
+        productRepository.save(product);
+        return productDto;
+    }
+
+    public void deleteProduct(UUID productId) throws NotFoundException {
+        Product product = productRepository.findByProductId(productId)
+                .orElseThrow(() -> new NotFoundException("Product not found"));
+        productRepository.delete(product);
+    }
+
+}
