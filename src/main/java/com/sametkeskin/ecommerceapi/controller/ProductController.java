@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sametkeskin.ecommerceapi.dto.ProductDto;
 import com.sametkeskin.ecommerceapi.dto.ProductRequest;
+import com.sametkeskin.ecommerceapi.dto.ProductUpdateRequest;
 import com.sametkeskin.ecommerceapi.service.ProductService;
 
 import lombok.RequiredArgsConstructor;
@@ -48,9 +49,10 @@ public class ProductController {
     }
 
     @PutMapping("/{productId}")
-    public ResponseEntity<ProductDto> updateProduct(@PathVariable UUID productId, @RequestBody ProductDto productDto) {
+    public ResponseEntity<ProductUpdateRequest> updateProduct(@PathVariable UUID productId,
+            @RequestBody ProductUpdateRequest productDto) {
         productDto.setProductId(productId);
-        ProductDto updatedProduct = productService.updateProduct(productDto);
+        ProductUpdateRequest updatedProduct = productService.updateProduct(productDto);
         return ResponseEntity.status(HttpStatus.OK).body(updatedProduct);
     }
 

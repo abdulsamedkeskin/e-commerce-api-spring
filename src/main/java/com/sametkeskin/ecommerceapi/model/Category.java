@@ -37,7 +37,7 @@ public class Category {
 
     @OneToMany(mappedBy = "category", cascade = CascadeType.ALL)
     @Column(name = "product_id", nullable = true)
-    private List<Product> product = null;
+    private List<Product> products = null;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @OnDelete(action = OnDeleteAction.CASCADE)

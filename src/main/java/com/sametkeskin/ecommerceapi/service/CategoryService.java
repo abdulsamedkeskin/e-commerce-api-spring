@@ -52,7 +52,7 @@ public class CategoryService {
     public CategoryDto updateCategory(CategoryDto categoryDto) throws NotFoundException {
         Category category = categoryRepository.findByCategoryId(categoryDto.getCategoryId())
                 .orElseThrow(() -> new NotFoundException("Category not found"));
-        category = categoryDto.update(category, category.getParentCategory());
+        modelMapper.map(categoryDto, category);
         categoryRepository.save(category);
         return categoryDto;
     }

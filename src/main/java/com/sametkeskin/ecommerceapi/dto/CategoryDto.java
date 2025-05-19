@@ -1,8 +1,7 @@
 package com.sametkeskin.ecommerceapi.dto;
 
+import java.util.List;
 import java.util.UUID;
-
-import com.sametkeskin.ecommerceapi.model.Category;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -14,18 +13,6 @@ import lombok.NoArgsConstructor;
 public class CategoryDto {
     private UUID categoryId;
     private String categoryName;
-    private UUID categoryParentId;
-    private UUID productId;
-
-    public Category update(Category category, Category parentCategory) {
-        if (categoryName != null && !category.getCategoryName().equals(categoryName)) {
-            category.setCategoryName(categoryName);
-        }
-        if (categoryParentId != null
-                && !category.getParentCategory().getCategoryId().equals(parentCategory.getCategoryId())) {
-            category.setParentCategory(parentCategory);
-        }
-        return category;
-    }
-
+    private ParentCategoryDto parentCategory;
+    private List<CategoryProduct> products;
 }
