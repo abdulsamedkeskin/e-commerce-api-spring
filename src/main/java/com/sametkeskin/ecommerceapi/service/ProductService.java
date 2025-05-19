@@ -48,14 +48,13 @@ public class ProductService {
         return modelMapper.map(product, ProductDto.class);
     }
 
-    // TODO
-    public ProductDto updateProduct(UUID productId, ProductDto productDto) throws NotFoundException {
+    public ProductDto updateProduct(ProductDto productDto) throws NotFoundException {
         if (!productRepository.existsByProductId(productDto.getProductId())) {
             throw new NotFoundException("Product not found");
         }
-        Product product = productRepository.findByProductId(productId)
+        Product product = productRepository.findByProductId(productDto.getProductId())
                 .orElseThrow(() -> new NotFoundException("Product not found"));
-        modelMapper.map(productDto, product);
+        product = productDto.update(product, product.getCategory());
         productRepository.save(product);
         return productDto;
     }
