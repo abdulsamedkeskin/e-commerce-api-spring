@@ -1,6 +1,7 @@
 package com.sametkeskin.ecommerceapi.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 import com.sametkeskin.ecommerceapi.model.Category;
@@ -20,29 +21,7 @@ public class ProductDto {
     private Integer productStock;
     private BigDecimal productRating;
     private BigDecimal productPrice;
-    private UUID categoryId;
+    private ParentCategoryDto category;
+    private List<DetailsRequest> details;
     // private UUID productImageId;
-    // private UUID productDetailId;
-
-    public Product update(Product product, Category category) {
-        if (productName != null && !product.getProductName().equals(productName)) {
-            product.setProductName(productName);
-        }
-        if (productDescription != null && !product.getProductDescription().equals(productDescription)) {
-            product.setProductDescription(productDescription);
-        }
-        if (productStock != null && product.getProductStock() != productStock) {
-            product.setProductStock(productStock);
-        }
-        if (productRating != null && product.getProductRating() != productRating) {
-            product.setProductRating(productRating);
-        }
-        if (productPrice != null && product.getProductPrice() != productPrice) {
-            product.setProductPrice(productPrice);
-        }
-        if (category != null && !product.getCategory().getCategoryId().equals(category.getCategoryId())) {
-            product.setCategory(category);
-        }
-        return product;
-    }
 }

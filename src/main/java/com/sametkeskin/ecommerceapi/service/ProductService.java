@@ -1,14 +1,18 @@
 package com.sametkeskin.ecommerceapi.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import com.sametkeskin.ecommerceapi.dto.ProductDto;
 import com.sametkeskin.ecommerceapi.dto.ProductRequest;
+import com.sametkeskin.ecommerceapi.dto.ProductUpdateRequest;
 import com.sametkeskin.ecommerceapi.exception.NotFoundException;
+import com.sametkeskin.ecommerceapi.model.Details;
 import com.sametkeskin.ecommerceapi.model.Product;
 import com.sametkeskin.ecommerceapi.repository.CategoryRepository;
 import com.sametkeskin.ecommerceapi.repository.ProductRepository;
@@ -44,17 +48,20 @@ public class ProductService {
         product.setProductPrice(productRequest.getProductPrice());
         product.setProductStock(productRequest.getProductStock());
         product.setCategory(categoryRepository.findByCategoryId(productRequest.getCategoryId()).get());
+        product.setProductRating(BigDecimal.ZERO);
+        if (productRequest.getDetails() != null) {
+            List<Details> details = productRequest.getDetails().stream()
+                    .map(detail -> modelMapper.map(detail, Details.class)).collect(Collectors.toList());
+            product.setDetails(details);
+        }
         productRepository.save(product);
         return modelMapper.map(product, ProductDto.class);
     }
 
-    public ProductDto updateProduct(ProductDto productDto) throws NotFoundException {
-        if (!productRepository.existsByProductId(productDto.getProductId())) {
-            throw new NotFoundException("Product not found");
-        }
+    public ProductUpdateRequest updateProduct(ProductUpdateRequest productDto) throws NotFoundException {
         Product product = productRepository.findByProductId(productDto.getProductId())
                 .orElseThrow(() -> new NotFoundException("Product not found"));
-        product = productDto.update(product, product.getCategory());
+        modelMapper.map(productDto, product);
         productRepository.save(product);
         return productDto;
     }

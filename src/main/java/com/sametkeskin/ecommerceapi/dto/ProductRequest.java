@@ -1,6 +1,7 @@
 package com.sametkeskin.ecommerceapi.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 import lombok.AllArgsConstructor;
@@ -16,4 +17,5 @@ public class ProductRequest {
     private int productStock;
     private BigDecimal productPrice;
     private UUID categoryId;
+    private List<DetailsRequest> details;
 }
