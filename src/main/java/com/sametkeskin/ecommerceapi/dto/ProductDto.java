@@ -22,6 +22,6 @@ public class ProductDto {
     private BigDecimal productRating;
     private BigDecimal productPrice;
     private ParentCategoryDto category;
-    private List<DetailsRequest> details;
+    private List<DetailsDto> details;
     // private UUID productImageId;
 }

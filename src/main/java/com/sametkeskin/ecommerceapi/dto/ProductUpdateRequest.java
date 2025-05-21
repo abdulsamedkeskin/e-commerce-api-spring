@@ -19,6 +19,5 @@ public class ProductUpdateRequest {
     private BigDecimal productRating;
     private BigDecimal productPrice;
     private UUID categoryId;
-    // TODO
-    // private List<DetailsRequest> details;
+    private List<DetailsDto> details;
 }
